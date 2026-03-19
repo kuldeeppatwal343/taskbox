@@ -28,7 +28,7 @@ export const useStyles = () => {
 			justifyContent: 'space-between',
 			borderRadius: px_8,
 			paddingHorizontal: widthPixel(12),
-			backgroundColor: '#D1D1D1',
+			// backgroundColor: '#D1D1D1',
 		},
 		legendTextStyle: {
 			fontWeight: '700',

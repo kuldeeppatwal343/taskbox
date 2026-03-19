@@ -202,9 +202,7 @@ function InputBox({
 									: borderColor,
 							borderWidth: isTransparent ? 2 : borderWidth,
 							paddingVertical,
-							backgroundColor: isTransparent
-								? 'transparent'
-								: ColorTokens.inputField.default.stroke,
+							backgroundColor:'#DEDEDE'
 						},
 					]}
 				>
