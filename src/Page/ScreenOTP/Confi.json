@@ -1,0 +1,51 @@
+{
+  "layout": {
+    "type": "column",
+    "justifyContent": "space-between",
+    "padding": 24,
+    "bgColor": "background.global"
+  },
+  "sections": {
+    "top": [
+      {
+        "type": "Label",
+        "props": {
+          "text": "Verify OTP",
+          "color": "text.primary",
+          "textStyle": "xlTitleBold"
+        },
+        "subtitle": {
+          "text": "Check your SMS for the verification code.",
+          "color": "text.primary",
+          "textStyle": "BodyRegular",
+          "spacing": 8
+        },
+        "spacing": 32
+      },
+      {
+        "type": "InputBox",
+        "key": "otp",
+        "props": {
+          "legendText": "Verification Code",
+          "placeHolderText": "Enter 4-digit code",
+          "keyboardType": "number-pad",
+          "inputBoxType": "text",
+          "maxlength": 4,
+          "autoFocus": true
+        },
+        "spacing": 24
+      }
+    ],
+    "bottom": [
+      {
+        "type": "Button",
+        "props": {
+          "title": "Verify",
+          "type": "Primary",
+          "size": "Large"
+        },
+        "spacing": 16
+      }
+    ]
+  }
+}
