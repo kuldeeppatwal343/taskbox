@@ -7,7 +7,14 @@ When creating a new page, follow this structure:
 ```text
 src/Page/
 └── Screen[PageName]/
-    ├── Screen[PageName].tsx  // The component that uses UIRenderer
+    ├── Screen[PageName].tsx  //     import { UIRenderer } from '../../MasterConfig/UIRenderer';
+     import ConfigData from './Confi.json';
+
+     const ScreenMyPage = ({ navigation }: any) => {
+         return <UIRenderer config={ConfigData} navigation={navigation} />;
+     };
+
+     export default ScreenMyPage;
     └── Confi.json            // The page configuration
 ```
 
@@ -80,7 +87,20 @@ Used for user actions.
 
 ---
 
-### 4. CustomImage
+### 4. OTPGroup
+Used for segmented OTP input fields.
+
+| Prop | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `length` | `number` | 4 | Number of OTP boxes |
+| `type` | `string` | "Large" | "Large" or "Small" |
+| `error` | `boolean` | false | Shows error state if true |
+| `label` | `string` | | Error message text |
+| `isHidden`| `boolean`| false | Masks text if true |
+
+---
+
+### 5. CustomImage
 Used for displaying images, SVGs, and WebP.
 
 | Prop | Type | Default | Description |

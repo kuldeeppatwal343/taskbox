@@ -5,13 +5,15 @@ import { Label, TextVariant } from "../base/ds/components/Label/Label";
 import InputBox from "../base/ds/components/InputBox/InputBox";
 import { Button } from "../base/ds/components/Button/Button";
 import { CustomImage } from "../base/ds/components/Image/Image";
+import OTPGroup from "../base/ds/components/OTPFieldGroup/OTPFieldGroup";
 import { ColorTokens } from "../base/color_tokens";
 
 const componentMap: Record<string, any> = {
     Label,
     InputBox,
     Button,
-    CustomImage
+    CustomImage,
+    OTPGroup
 };
 
 const spacingMap: Record<string, number> = {
@@ -29,7 +31,6 @@ const componentDefaultsMapper: Record<string, any> = {
         maxWidth: undefined,
         position: "left",
         shouldFormatCurrency: false,
-        spacing: 16,
     },
     InputBox: {
         size: "Normal",
@@ -43,7 +44,6 @@ const componentDefaultsMapper: Record<string, any> = {
         showInputValue: true,
         isTransparent: false,
         keyboardType: "default",
-        spacing: 16,
     },
     Button: {
         type: "Primary",
@@ -55,7 +55,6 @@ const componentDefaultsMapper: Record<string, any> = {
         iconWidth: 15,
         skipAnalytics: false,
         title: "",
-        spacing: 16,
     },
     CustomImage: {
         resizeMode: "contain",
@@ -64,10 +63,27 @@ const componentDefaultsMapper: Record<string, any> = {
         priority: "normal",
         spacing: 16,
     },
+    OTPGroup: {
+        length: 4,
+        type: "Large",
+        error: false,
+        isHidden: false,
+        spacing: 16,
+    },
 };
 
-export const UIRenderer = ({ config }: any) => {
+export const UIRenderer = ({ config, navigation }: any) => {
     const [form, setForm] = useState<Record<string, any>>({});
+
+    const handleAction = (action: any) => {
+        if (!action) return;
+        
+        if (action.type === "navigate" && action.route && navigation) {
+            navigation.navigate(action.route, action.params || {});
+        } else if (typeof action === "function") {
+            action(form);
+        }
+    };
 
     const handleChange = (key: string, value: any) => {
         setForm((prev) => ({ ...prev, [key]: value }));
@@ -99,7 +115,7 @@ export const UIRenderer = ({ config }: any) => {
         const resolvedProps = { ...mergedProps };
         Object.keys(resolvedProps).forEach((propKey) => {
             let val = resolvedProps[propKey];
-            
+
             val = resolveValue(val);
             if (propKey === "textStyle" && typeof val === "string") {
                 // Try direct enum value or key lookup
@@ -133,8 +149,20 @@ export const UIRenderer = ({ config }: any) => {
                 <Button
                     {...resolvedProps}
                     onClick={() => {
-                        console.log("Form Data:", form);
+                        if (props.onPress) {
+                            handleAction(props.onPress);
+                        } else {
+                            console.log("Form Data:", form);
+                        }
                     }}
+                />
+            );
+        } else if (type === "OTPGroup") {
+            content = (
+                <OTPGroup
+                    {...resolvedProps}
+                    value={form[key] || ""}
+                    onChange={(val: string) => handleChange(key, val)}
                 />
             );
         } else {
@@ -146,7 +174,7 @@ export const UIRenderer = ({ config }: any) => {
                 {content}
                 {subtitle && (
                     <View style={{ marginTop: resolveSpacing(subtitle.spacing) }}>
-                         {renderNode({ type: "Label", props: subtitle }, index + 1000)}
+                        {renderNode({ type: "Label", props: subtitle }, index + 1000)}
                     </View>
                 )}
             </View>

@@ -12,6 +12,7 @@ When the user asks to create a page, always reference the following mapping:
 | **"Input" / "Field"** | `InputBox` | `size: "Normal"`, `inputBoxType: "text"` |
 | **"Phone Input"** | `InputBox` | `inputBoxType: "phoneNumber"`, `keyboardType: "phone-pad"` |
 | **"Main Button"** | `Button` | `type: "Primary"`, `size: "Large"` |
+| **"OTP Group"** | `OTPGroup` | `length: 4`, `type: "Large"` |
 | **"Outlined Button"**| `Button` | `type: "Outlined"`, `size: "Large"` |
 | **"Image" / "Icon"** | `CustomImage` | `resizeMode: "contain"` |
 
