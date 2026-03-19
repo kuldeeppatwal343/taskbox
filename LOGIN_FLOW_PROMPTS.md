@@ -8,19 +8,19 @@ This guide contains the exact prompts used to generate the **Login → OTP → S
 
 ### 1. Get Started Screen (`ScreenGetStarted`)
 **Prompt:**
-> "Generate a **ScreenGetStarted** with a top section containing a **Header** 'Get Started' (heroBold) and a **Subtitle** 'Bringing Joy to Millions of people' (heroSmallRegular). Below that, add a centered **Image** (250x250) of a friendly illustration. In the bottom section, add a **Primary Button** 'Get Started' (Large) that **navigates to ScreenLogin**."
+> "Generate a **ScreenGetStarted** with a top section containing a **Header** 'Get Started' (heroSmallBold) and a **Subtitle** 'Bringing Joy to Millions of people' (heroSmallRegular). Below that, add a centered **Image** (250x250) of a friendly illustration. In the bottom section, add a **Primary Button** 'Get Started' (Large) that **navigates to ScreenLogin**."
 
 ---
 
 ### 2. Login Screen (`ScreenLogin`)
 **Prompt:**
-> "Generate a **ScreenLogin** with a top section containing a **Header** 'Enter your phone number to get started' and a **Subtitle** 'We will send you a 4-digit verification code'. Below that, add a **Phone Input** with legend 'Phone Number'. In the bottom section, add a **Primary Button** 'Continue' with white text that **navigates to ScreenOTP**."
+> "Generate a **ScreenLogin** with a top section containing a **Header** 'Enter your phone number to get started' (heroSmallMedium) and a **Subtitle** 'We will send you a 4-digit verification code' (headerRegular) with spacing of 12 between them. Set the section spacing to 20. Below that, add a **Phone Input** with legend 'Phone Number'. In the bottom section, add a **Primary Button** 'Continue' with white text that **navigates to ScreenOTP**."
 
 ---
 
 ### 3. OTP Verification Screen (`ScreenOTP`)
 **Prompt:**
-> "Generate a **ScreenOTP** with a top section containing a **Header** 'Verify OTP' and a **Subtitle** 'Check your SMS for the code'. Below that, add a **5-digit OTP Group**. In the bottom section, add a **Primary Button** 'Confirm' that **navigates to ScreenSuccess**."
+> "Generate a **ScreenOTP** with a top section containing a **Header** 'Verify OTP' (heroSmallMedium) and a **Subtitle** 'Check your SMS for the code' (headerRegular) with section spacing of 20. Below that, add a **5-digit OTP Group**. In the bottom section, add a **Primary Button** 'Confirm' that **navigates to ScreenSuccess**."
 
 ---
 
