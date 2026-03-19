@@ -28,6 +28,21 @@ export const useFonts = () => {
 		px_14_4: 14.4,
 	};
 	const textVariant: Record<string, TextStyle> = {
+		heroBold: {
+			fontWeight: FontWeight.BOLD,
+			fontSize: Size.px_34,
+			lineHeight: LineHeight.px_47_6,
+		},
+		heroMedium: {
+			fontWeight: FontWeight.MEDIUM,
+			fontSize: Size.px_34,
+			lineHeight: LineHeight.px_47_6,
+		},
+		heroRegular: {
+			fontWeight: FontWeight.REGULAR,
+			fontSize: Size.px_34,
+			lineHeight: LineHeight.px_47_6,
+		},
 		heroSmallBold: {
 			fontWeight: FontWeight.BOLD,
 			fontSize: Size.px_34,
@@ -122,6 +137,26 @@ export const useFonts = () => {
 			fontWeight: FontWeight.REGULAR,
 			fontSize: Size.px_12,
 			lineHeight: LineHeight.px_14_4,
+		},
+		labelBold: {
+			fontWeight: FontWeight.BOLD,
+			fontSize: Size.px_12,
+			lineHeight: LineHeight.px_14_4,
+		},
+		labelMedium: {
+			fontWeight: FontWeight.MEDIUM,
+			fontSize: Size.px_12,
+			lineHeight: LineHeight.px_14_4,
+		},
+		labelRegular: {
+			fontWeight: FontWeight.REGULAR,
+			fontSize: Size.px_12,
+			lineHeight: LineHeight.px_14_4,
+		},
+		currencyBold: {
+			fontWeight: FontWeight.BOLD,
+			fontSize: Size.px_34,
+			lineHeight: LineHeight.px_47_6,
 		},
 	};
 	return { Size, FontWeight, LineHeight, textVariant };

@@ -52,7 +52,7 @@ export function Button({
 	title,
 	image_position,
 	type,
-	show,
+	show = true,
 	loading,
 	size,
 	disabledIcon,
@@ -79,19 +79,19 @@ export function Button({
 	const borderWidth =
 		type === ButtonType.PRIMARY || type === ButtonType.TEXT ? 0 : mBorderWidth;
 	const mColor =
-		type === ButtonType.OUTLINED || type === ButtonType.TEXT
+		(type === ButtonType.OUTLINED || type === ButtonType.TEXT)
 			? 'transparent'
-			: bgColor;
+			: (bgColor || ColorTokens.button.primary.bgColor);
 	const color = disabled ? disabledTitleColor(disabled, type) : titleColor;
 	const image = disabled ? disabledIcon : Icon;
 	const bColor = disabled
 		? ColorTokens.button.primary.bgColor
-		: borderColor;
+		: (borderColor || 'transparent');
 	const paddingHorizontal = widthPixel(getPaddingHorizontal(size));
 	const disableColor = disableBgColor(disabled, type);
 	const { animatedStyle } = useButtonAnimation(
 		disabled,
-		`${mColor}`,
+		mColor,
 		disableColor,
 	);
 	if (!show) return null;

@@ -30,6 +30,14 @@ export const ColorTokens = {
 			rectangleLoader: Light.black_400,
 		},
 	},
+	background: {
+		global: Light.black_0,
+		secondary: Light.black_100,
+		tertiary: Light.black_400,
+		soft: '#E8F7E7',
+		salmon: '#FFE0DB',
+		vermilion: '#FFCECA',
+	},
 	timerContainer: {
 		primary: Light.yellow,
 	},

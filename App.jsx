@@ -1,11 +1,13 @@
 import { LogBox, StyleSheet, Text, View } from "react-native";
 import Constants from "expo-constants";
+import LoginJson from './src/Page/ScreenLogin/Confi.json'
+import { UIRenderer } from "./src/MasterConfig/UIRenderer";
 LogBox.ignoreAllLogs();
 
 function App() {
   return (
     <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
+              <UIRenderer config={LoginJson} />
     </View>
   );
 }
@@ -22,6 +24,7 @@ const styles = StyleSheet.create({
     backgroundColor: "#fff",
     alignItems: "center",
     justifyContent: "center",
+    paddingVertical: 50
   },
 });
 

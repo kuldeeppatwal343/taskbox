@@ -53,12 +53,10 @@ export function Label(props: LabelProps) {
 		textStyle,
 		line,
 		maxWidth,
-		shouldFormatCurrency,
 		position,
 	} = props;
 	const textVariant = useFonts().textVariant;
 	const styles = textVariant[textStyle];
-	const currencyStyles = textVariant[_.get(props, 'currencyStyle', '')];
 	const textColor = color || 'black';
 	const textValue =  _.toString(text);
 	return (

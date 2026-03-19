@@ -1,0 +1,51 @@
+{
+  "layout": {
+    "type": "column",
+    "justifyContent": "space-between",
+    "padding": 16,
+    "bgColor": "background.global"
+  },
+  "sections": {
+    "top": [
+      {
+        "type": "Label",
+        "props": {
+          "text": "Enter your phone number to get started",
+          "color": "text.primary",
+          "textStyle": "xlTitleBold"
+        },
+        "subtitle": {
+            "text": "We will send you a 4-digit verification code",
+            "color": "text.primary",
+            "textStyle": "BodyRegular",
+            "spacing": 4
+        },
+        "style": {
+          "marginBottom": 24
+        }
+      },
+      {
+        "type": "InputBox",
+        "key": "phone",
+        "props": {
+          "legendText": "Phone Number",
+          "placeHolderText": "Enter phone number",
+          "keyboardType": "phone-pad",
+          "inputBoxType": "phoneNumber",
+          "maxlength": 10
+        }
+      }
+    ],
+    "bottom": [
+      {
+        "type": "Button",
+        "props": {
+          "title": "Continue",
+          "type": "Primary",
+          "size": "Large",
+          "titleColor": "white"
+        }
+      }
+    ]
+  }
+}

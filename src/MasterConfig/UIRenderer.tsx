@@ -1,0 +1,182 @@
+import React, { useState } from "react";
+import { View, StyleSheet } from "react-native";
+import { get } from "lodash";
+import { Label, TextVariant } from "../base/ds/components/Label/Label";
+import InputBox from "../base/ds/components/InputBox/InputBox";
+import { Button } from "../base/ds/components/Button/Button";
+import { CustomImage } from "../base/ds/components/Image/Image";
+import { ColorTokens } from "../base/color_tokens";
+
+const componentMap: Record<string, any> = {
+    Label,
+    InputBox,
+    Button,
+    CustomImage
+};
+
+const spacingMap: Record<string, number> = {
+    "spacing.sm": 8,
+    "spacing.md": 16,
+    "spacing.lg": 24,
+};
+
+const componentDefaultsMapper: Record<string, any> = {
+    Label: {
+        text: "",
+        color: "text.primary",
+        textStyle: "BodyRegular",
+        line: undefined,
+        maxWidth: undefined,
+        position: "left",
+        shouldFormatCurrency: false,
+    },
+    InputBox: {
+        size: "Normal",
+        inputBoxType: "text",
+        autoFocus: false,
+        showHelperText: false,
+        helperText: "",
+        isDisabled: false,
+        multiLine: false,
+        numberOfLines: 1,
+        showInputValue: true,
+        isTransparent: false,
+        keyboardType: "default",
+    },
+    Button: {
+        type: "Primary",
+        size: "Large",
+        show: true,
+        loading: false,
+        disabled: false,
+        iconHeight: 15,
+        iconWidth: 15,
+        skipAnalytics: false,
+        title: "",
+    },
+    CustomImage: {
+        resizeMode: "contain",
+        height: 100,
+        width: 100,
+        priority: "normal",
+    },
+};
+
+export const UIRenderer = ({ config }: any) => {
+    const [form, setForm] = useState<Record<string, any>>({});
+
+    const handleChange = (key: string, value: any) => {
+        setForm((prev) => ({ ...prev, [key]: value }));
+    };
+
+    const resolveSpacing = (value: any) => {
+        if (typeof value === "string") return spacingMap[value] || 0;
+        return value || 0;
+    };
+
+    const resolveValue = (value: any) => {
+        if (typeof value === "string" && value.includes(".")) {
+            return get(ColorTokens, value, value);
+        }
+        return value;
+    };
+
+    const renderNode = (node: any, index: number): any => {
+        const { type, props = {}, style = {}, key, subtitle } = node;
+
+        const Component = componentMap[type];
+        if (!Component) return null;
+
+
+        // Merge defaults with configuration props
+        const baseProps = componentDefaultsMapper[type] || {};
+        const mergedProps = { ...baseProps, ...props };
+
+        const resolvedProps = { ...mergedProps };
+        Object.keys(resolvedProps).forEach((propKey) => {
+            let val = resolvedProps[propKey];
+            
+            val = resolveValue(val);
+            if (propKey === "textStyle" && typeof val === "string") {
+                // Try direct enum value or key lookup
+                const enumValue = TextVariant[val as keyof typeof TextVariant];
+                if (enumValue) {
+                    val = enumValue;
+                } else {
+                    // Fallback: Case-insensitive match against enum keys
+                    const variantKey = Object.keys(TextVariant).find(
+                        (k) => k.toLowerCase() === (val as string).toLowerCase()
+                    );
+                    if (variantKey) {
+                        val = TextVariant[variantKey as keyof typeof TextVariant];
+                    }
+                }
+            }
+            resolvedProps[propKey] = val;
+        });
+
+        let content;
+        if (type === "InputBox") {
+            content = (
+                <InputBox
+                    {...resolvedProps}
+                    value={form[key] || ""}
+                    onChangeText={(val: string) => handleChange(key, val)}
+                />
+            );
+        } else if (type === "Button") {
+            content = (
+                <Button
+                    {...resolvedProps}
+                    onClick={() => {
+                        console.log("Form Data:", form);
+                    }}
+                />
+            );
+        } else {
+            content = <Component {...resolvedProps} />;
+        }
+
+        return (
+            <View key={index} style={{ marginBottom: resolveSpacing(style.marginBottom) }}>
+                {content}
+                {subtitle && (
+                    <View style={{ marginTop: resolveSpacing(subtitle.spacing) }}>
+                         {renderNode({ type: "Label", props: subtitle }, index + 1000)}
+                    </View>
+                )}
+            </View>
+        );
+    };
+
+    const renderSection = (section: any) => {
+        return (
+            <View>
+                {section.map((node: any, index: number) =>
+                    renderNode(node, index)
+                )}
+            </View>
+        );
+    };
+
+    const { layout, sections } = config;
+    return (
+        <View
+            style={{
+                flex: 1,
+                justifyContent: layout.justifyContent || "flex-start",
+                padding: layout.padding || 0,
+                backgroundColor: resolveValue(layout.bgColor),
+            }}
+        >
+            <View>{renderSection(sections.top || [])}</View>
+            <View>{renderSection(sections.bottom || [])}</View>
+        </View>
+    );
+};
+
+const styles = StyleSheet.create({
+    container: {
+        flex: 1,
+    },
+});
