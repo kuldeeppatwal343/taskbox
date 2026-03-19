@@ -13,26 +13,26 @@ export type ImageType =
 	| FunctionComponent<SVGAttributes<SVGElement>>
 	| null;
 
-export enum Priority {
-	HIGH = 'high',
-	LOW = 'low',
-	NORMAL = 'normal',
+export enum Position {
+	LEFT = 'left',
+	CENTER = 'center',
+	RIGHT = 'right',
 }
 
 export interface CustomImageProps {
 	Image: ImageType | number;
 	height?: number;
 	width?: number;
-	priority?: Priority;
 	resizeMode?: ImageResizeMode;
+	position?: Position;
 }
 
 export function CustomImage({
 	Image: mImage,
 	height,
 	width,
-	priority = Priority.NORMAL,
 	resizeMode = ImageResizeMode.COVER,
+	position = Position.LEFT,
 }: CustomImageProps) {
 	let renderedImage: React.ReactNode;
 	if (!mImage) {
@@ -52,43 +52,20 @@ export function CustomImage({
 			/>
 		);
 	}
-	const FastImage = require('react-native-fast-image');
+
 	if (typeof mImage === 'string' && mImage.endsWith('.svg')) {
 		renderedImage = <SvgUri height={height} width={width} uri={mImage} />;
 	} else if (
 		typeof mImage === 'string' &&
-		(mImage.endsWith('.png') || mImage.endsWith('.jpg'))
+		(mImage.endsWith('.png') || mImage.endsWith('.jpg') || mImage.endsWith('.webp') || true)
 	) {
 		renderedImage = (
-			<FastImage
-				style={{ height, width }}
-				source={{
-					uri: mImage,
-					priority: FastImage.priority[priority],
-				}}
-				resizeMode={FastImage.resizeMode[resizeMode]}
-			/>
-		);
-	} else if (typeof mImage === 'string' && mImage.endsWith('.webp')) {
-		renderedImage = (
 			<Image
-				source={{
-					uri: mImage,
-				}}
-				height={height}
-				width={width}
-				resizeMode="contain"
-			/>
-		);
-	} else if (typeof mImage === 'string') {
-		renderedImage = (
-			<FastImage
 				style={{ height, width }}
 				source={{
 					uri: mImage,
-					priority: FastImage.priority[priority],
 				}}
-				resizeMode={FastImage.resizeMode[resizeMode]}
+				resizeMode={resizeMode as any}
 			/>
 		);
 	} else if (mImage) {
@@ -96,5 +73,17 @@ export function CustomImage({
 			<LottieUri lottieUri={mImage} height={height} width={width} />
 		);
 	}
-	return <View>{renderedImage}</View>;
+
+	const getAlignment = () => {
+		switch (position) {
+			case Position.CENTER:
+				return 'center';
+			case Position.RIGHT:
+				return 'flex-end';
+			default:
+				return 'flex-start';
+		}
+	};
+
+	return <View style={{ alignItems: getAlignment() }}>{renderedImage}</View>;
 }

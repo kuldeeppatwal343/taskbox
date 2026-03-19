@@ -8,7 +8,7 @@ This guide contains the exact prompts used to generate the **Login → OTP → S
 
 ### 1. Get Started Screen (`ScreenGetStarted`)
 **Prompt:**
-> "Generate a **ScreenGetStarted** with a top section containing a **Header** 'Get Started' (heroBold) and a **Subtitle** 'Bringing Joy to Millions of people' (heroSmallRegular). In the bottom section, add a **Primary Button** 'Get Started' (Medium) that **navigates to ScreenLogin**."
+> "Generate a **ScreenGetStarted** with a top section containing a **Header** 'Get Started' (heroBold) and a **Subtitle** 'Bringing Joy to Millions of people' (heroSmallRegular). Below that, add a centered **Image** (250x250) of a friendly illustration. In the bottom section, add a **Primary Button** 'Get Started' (Large) that **navigates to ScreenLogin**."
 
 ---
 
