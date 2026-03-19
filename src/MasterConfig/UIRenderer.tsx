@@ -55,6 +55,8 @@ const componentDefaultsMapper: Record<string, any> = {
         iconWidth: 15,
         skipAnalytics: false,
         title: "",
+        titleColor: ColorTokens.button.outlined.stroke
+        
     },
     CustomImage: {
         resizeMode: "contain",
