@@ -64,6 +64,7 @@ const componentDefaultsMapper: Record<string, any> = {
         width: 100,
         priority: "normal",
         spacing: 16,
+        position: "left",
     },
     OTPGroup: {
         length: 4,
@@ -206,8 +207,8 @@ export const UIRenderer = ({ config, navigation }: any) => {
                 gap: layout.gap || 0,
             }}
         >
-            <View>{renderSection(sections.top || [])}</View>
-            <View>{renderSection(sections.bottom || [])}</View>
+            <View style={{ alignItems: layout.alignItems || "stretch" }}>{renderSection(sections.top || [])}</View>
+            <View style={{ alignItems: layout.alignItems || "stretch" }}>{renderSection(sections.bottom || [])}</View>
         </View>
     );
 };
