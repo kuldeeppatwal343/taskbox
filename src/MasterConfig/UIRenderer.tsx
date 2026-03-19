@@ -29,6 +29,7 @@ const componentDefaultsMapper: Record<string, any> = {
         maxWidth: undefined,
         position: "left",
         shouldFormatCurrency: false,
+        spacing: 16,
     },
     InputBox: {
         size: "Normal",
@@ -42,6 +43,7 @@ const componentDefaultsMapper: Record<string, any> = {
         showInputValue: true,
         isTransparent: false,
         keyboardType: "default",
+        spacing: 16,
     },
     Button: {
         type: "Primary",
@@ -53,12 +55,14 @@ const componentDefaultsMapper: Record<string, any> = {
         iconWidth: 15,
         skipAnalytics: false,
         title: "",
+        spacing: 16,
     },
     CustomImage: {
         resizeMode: "contain",
         height: 100,
         width: 100,
         priority: "normal",
+        spacing: 16,
     },
 };
 
@@ -82,7 +86,7 @@ export const UIRenderer = ({ config }: any) => {
     };
 
     const renderNode = (node: any, index: number): any => {
-        const { type, props = {}, style = {}, key, subtitle } = node;
+        const { type, props = {}, style = {}, key, subtitle, spacing } = node;
 
         const Component = componentMap[type];
         if (!Component) return null;
@@ -138,7 +142,7 @@ export const UIRenderer = ({ config }: any) => {
         }
 
         return (
-            <View key={index} style={{ marginBottom: resolveSpacing(style.marginBottom) }}>
+            <View key={index} style={{ marginBottom: resolveSpacing(spacing || style.marginBottom || 16) }}>
                 {content}
                 {subtitle && (
                     <View style={{ marginTop: resolveSpacing(subtitle.spacing) }}>
@@ -164,9 +168,12 @@ export const UIRenderer = ({ config }: any) => {
         <View
             style={{
                 flex: 1,
+                flexDirection: layout.type || "column",
                 justifyContent: layout.justifyContent || "flex-start",
+                alignItems: layout.alignItems || "stretch",
                 padding: layout.padding || 0,
                 backgroundColor: resolveValue(layout.bgColor),
+                gap: layout.gap || 0,
             }}
         >
             <View>{renderSection(sections.top || [])}</View>

@@ -15,14 +15,12 @@
           "textStyle": "xlTitleBold"
         },
         "subtitle": {
-            "text": "We will send you a 4-digit verification code",
-            "color": "text.primary",
-            "textStyle": "BodyRegular",
-            "spacing": 4
+          "text": "We will send you a 4-digit verification code",
+          "color": "text.primary",
+          "textStyle": "BodyRegular",
+          "spacing": 4
         },
-        "style": {
-          "marginBottom": 24
-        }
+        "spacing": 24
       },
       {
         "type": "InputBox",
@@ -33,7 +31,8 @@
           "keyboardType": "phone-pad",
           "inputBoxType": "phoneNumber",
           "maxlength": 10
-        }
+        },
+        "spacing": 24
       }
     ],
     "bottom": [
@@ -44,7 +43,8 @@
           "type": "Primary",
           "size": "Large",
           "titleColor": "white"
-        }
+        },
+        "spacing": 16
       }
     ]
   }
