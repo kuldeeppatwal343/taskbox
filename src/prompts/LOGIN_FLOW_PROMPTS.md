@@ -14,7 +14,7 @@ This guide contains the exact prompts used to generate the **Login → OTP → S
 
 ### 2. Login Screen (`ScreenLogin`)
 **Prompt:**
-> "Generate a **ScreenLogin** with a top section containing a **Header** 'Enter your phone number to get started' (heroSmallMedium) and a **Subtitle** 'We will send you a 4-digit verification code' (headerRegular) with spacing of 12 between them. Set the section spacing to 20. Below that, add a **Phone Input** with legend 'Phone Number'. In the bottom section, add a **Primary Button** 'Continue' with white text that **navigates to ScreenOTP**."
+> "Generate a **ScreenLogin** with a top section containing a **Header** 'Enter your phone number to get started' (heroSmallMedium) and a **Subtitle** 'We will send you a 4-digit verification code' (headerRegular) with spacing of 12 between them. Set the section spacing to 20. Below that, add a **Phone Input** with legend 'Phone Number'. Then, add a **Row** containing a **Checkbox** (isSelected: true) and a **Label** with the text 'I have read and agreed with the Terms & Conditions and Privacy Policy' (bodySmallMedium) with a gap of 12. In the bottom section, add a **Primary Button** 'Continue' with white text that **navigates to ScreenOTP**."
 
 ---
 

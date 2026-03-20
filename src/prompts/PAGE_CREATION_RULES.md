@@ -11,7 +11,7 @@ src/Page/
      import ConfigData from './Confi.json';
 
      const ScreenMyPage = ({ navigation }: any) => {
-         return <UIRenderer config={ConfigData} navigation={navigation} />;
+         return <UIRenderer config={} navigation={navigation} />;
      };
 
      export default ScreenMyPage;

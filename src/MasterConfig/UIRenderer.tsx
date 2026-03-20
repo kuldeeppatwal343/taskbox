@@ -7,13 +7,16 @@ import { Button } from "../base/ds/components/Button/Button";
 import { CustomImage } from "../base/ds/components/Image/Image";
 import OTPGroup from "../base/ds/components/OTPFieldGroup/OTPFieldGroup";
 import { ColorTokens } from "../base/color_tokens";
+import { ChoiceButton, ChoiceButtonVariants, ChoiceButtonSize } from "../base/ds/components/ChoicePanel/ChoiceButton";
 
 const componentMap: Record<string, any> = {
     Label,
     InputBox,
     Button,
     CustomImage,
-    OTPGroup
+    OTPGroup,
+    ChoiceButton,
+    Row: View,
 };
 
 const spacingMap: Record<string, number> = {
@@ -35,7 +38,7 @@ const componentDefaultsMapper: Record<string, any> = {
     InputBox: {
         size: "Normal",
         inputBoxType: "text",
-        autoFocus: false,
+        autoFocus: true,
         showHelperText: false,
         helperText: "",
         isDisabled: false,
@@ -73,6 +76,19 @@ const componentDefaultsMapper: Record<string, any> = {
         isHidden: false,
         spacing: 16,
     },
+    ChoiceButton: {
+        isSelected: false,
+        isDisabled: false,
+        variant: ChoiceButtonVariants.v1,
+        size: ChoiceButtonSize.SMALL,
+    },
+    Row: {
+        style: {
+            flexDirection: 'row',
+            alignItems: 'center',
+            gap: 8,
+        }
+    }
 };
 
 export const UIRenderer = ({ config, navigation }: any) => {
@@ -167,6 +183,14 @@ export const UIRenderer = ({ config, navigation }: any) => {
                     value={form[key] || ""}
                     onChange={(val: string) => handleChange(key, val)}
                 />
+            );
+        } else if (type === "Row") {
+            content = (
+                <View style={resolvedProps.style}>
+                    {(node.children || []).map((child: any, childIndex: number) => 
+                        renderNode({ ...child, spacing: 0 }, index + childIndex + 5000)
+                    )}
+                </View>
             );
         } else {
             content = <Component {...resolvedProps} />;

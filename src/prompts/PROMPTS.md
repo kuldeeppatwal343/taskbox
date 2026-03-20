@@ -15,6 +15,8 @@ When the user asks to create a page, always reference the following mapping:
 | **"OTP Group"** | `OTPGroup` | `length: 4`, `type: "Large"` |
 | **"Outlined Button"**| `Button` | `type: "Outlined"`, `size: "Large"` |
 | **"Image" / "Icon"** | `CustomImage` | `resizeMode: "contain"` |
+| **"Checkbox"** | `ChoiceButton` | `size: "small"`, `variant: 1` |
+| **"Row" / "Horizontal"** | `Row` | `style: { "flexDirection": "row", "alignItems": "center" }` |
 
 ---
 
@@ -24,7 +26,7 @@ When the user asks to create a page, always reference the following mapping:
 > "Generate a ScreenOTP with a header 'Verify OTP', a subtitle 'Check your SMS for the code', a 4-digit input box, and a Primary Button 'Confirm'."
 
 ### 2. Login Page
-> "Generate a ScreenLogin with a branding image at the top, a title 'Welcome back', a phone number input, and a 'Get OTP' button at the bottom."
+> "Generate a ScreenLogin with a branding image, a title 'Welcome back', a phone number input, a 'Get OTP' button, and a checkbox with the text 'I agree to the Terms and Conditions' placed before the main button."
 
 ### 3. Success Feedback
 > "Generate a ScreenSuccess with a checkmark image, a title 'Payment Successful', a subtitle 'Your order is being processed', and a 'Back to Home' button."
