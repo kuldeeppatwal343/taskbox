@@ -18,9 +18,9 @@ This guide contains the exact prompts used to generate the **Login → OTP → S
 
 ---
 
-### 3. OTP Verification Screen (`ScreenOTP`)
+### 3. ScreenOTP Verification Screen (`ScreenOTP`)
 **Prompt:**
-> "Generate a **ScreenOTP** with a top section containing a **Header** 'Verify OTP' (heroSmallMedium) and a **Subtitle** 'Check your SMS for the code' (headerRegular) with section spacing of 20. Below that, add a **5-digit OTP Group**. In the bottom section, add a **Primary Button** 'Confirm' that **navigates to ScreenSuccess**."
+> "Generate a **ScreenOTP** with a top section [ ... ] and a 5-digit **OTP Group**. Then, add a **Row** that contains a **Label** 'Didn’t receive OTP?' and a **Text Button** 'Resend' with link color. In the bottom section, add a **Primary Button** 'Confirm' [ ... ]."
 
 ---
 

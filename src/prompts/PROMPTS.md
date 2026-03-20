@@ -23,7 +23,7 @@ When the user asks to create a page, always reference the following mapping:
 ## 💡 Example Prompts for Page Generation
 
 ### 1. OTP Verification Page
-> "Generate a ScreenOTP with a header 'Verify OTP', a subtitle 'Check your SMS for the code', a 4-digit input box, and a Primary Button 'Confirm'."
+> "Generate a ScreenOTP with a header 'Verify OTP', a 5-digit input box, a row with 'Didn’t receive OTP?' and a 'Resend' link button, and a Primary Button 'Confirm'."
 
 ### 2. Login Page
 > "Generate a ScreenLogin with a branding image, a title 'Welcome back', a phone number input, a 'Get OTP' button, and a checkbox with the text 'I agree to the Terms and Conditions' placed before the main button."
