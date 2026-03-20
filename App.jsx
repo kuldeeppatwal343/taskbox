@@ -20,14 +20,10 @@ function App() {
       <SafeAreaView style={{ flex: 1 }}>
         <NavigationContainer>
           <Stack.Navigator initialRouteName="ScreenGetStarted" screenOptions={{ headerShown: false }}>
-            <Stack.Screen name="ScreenGetStarted" component={() =>{
-              return(
-                <Text>App</Text>
-              )
-            }} />
-            {/* <Stack.Screen name="ScreenLogin" component={ScreenLogin} />
+            <Stack.Screen name="ScreenGetStarted" component={ScreenGetStarted} />
+            <Stack.Screen name="ScreenLogin" component={ScreenLogin} />
             <Stack.Screen name="ScreenOTP" component={ScreenOTP} />
-            <Stack.Screen name="ScreenSuccess" component={ScreenSuccess} /> */}
+            <Stack.Screen name="ScreenSuccess" component={ScreenSuccess} />
           </Stack.Navigator>
         </NavigationContainer>
       </SafeAreaView>
