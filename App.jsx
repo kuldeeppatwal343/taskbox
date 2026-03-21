@@ -21,8 +21,8 @@ function App() {
     <SafeAreaProvider>
       <SafeAreaView style={{ flex: 1 }}>
         <NavigationContainer>
-          <Stack.Navigator initialRouteName="GenUIScreen" screenOptions={{ headerShown: false }}>
-            <Stack.Screen name="GenUIScreen" component={GenUIScreen} />
+          <Stack.Navigator initialRouteName="ScreenGetStarted" screenOptions={{ headerShown: false }}>
+            {/* <Stack.Screen name="GenUIScreen" component={GenUIScreen} /> */}
             <Stack.Screen name="ScreenGetStarted" component={ScreenGetStarted} />
             <Stack.Screen name="ScreenLogin" component={ScreenLogin} />
             <Stack.Screen name="ScreenOTP" component={ScreenOTP} />
