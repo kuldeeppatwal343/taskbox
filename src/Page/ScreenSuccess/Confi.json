@@ -1,0 +1,11 @@
+{
+  "layout": { "type": "column", "padding": 20, "bgColor": "white", "gap": 16 },
+  "sections": {
+    "top": [
+      { "type": "Label", "props": { "text": "Success!", "textStyle": "H1" } }
+    ],
+    "bottom": [
+      { "type": "Button", "props": { "title": "Go Home", "type": "Primary" } }
+    ]
+  }
+}

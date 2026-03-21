@@ -34,7 +34,7 @@ When the user asks to create a page, always reference the following mapping:
 ---
 
 ## 🛠️ Implementation Rules
-1. **Separation of Concerns**: JSON configuration goes into `Confi.json`, and the React logic goes into `Screen[Name].tsx`.
+1. **Separation of Concerns**: JSON configuration goes into `Config.json`, and the React logic goes into `Screen[Name].tsx`.
 2. **Design Tokens**: Always use tokens like `background.global`, `spacing.md`, etc., instead of hex codes where possible.
 3. **Subtitles**: Prefer using the `subtitle` property in the `Label` component for stacked text layouts.
 4. **Spacing**: Use vertical spacing between elements as defined in `PAGE_CREATION_RULES.md`.

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "930770469553",
+    "project_id": "taskbox-5dab8",
+    "storage_bucket": "taskbox-5dab8.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:930770469553:android:c5a3268a1c0776f151d890",
+        "android_client_info": {
+          "package_name": "com.kuldeep.taskbox"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAgXKk9A4LqVyBFfzWbpq3qhgWSmC6SU9k"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

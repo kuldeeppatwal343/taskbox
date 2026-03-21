@@ -1,13 +1,15 @@
 import { LogBox, StyleSheet, Text, View } from "react-native";
 LogBox.ignoreAllLogs();
+import { UIRenderer } from '../../MasterConfig/UIRenderer';
+import ConfigData from './Confi.json';
 
-export function ScreenLogin() {
+const ScreenLogin = () => {
     return (
         <View style={styles.container}>
-            <Text>asdsdasdsa</Text>
+            <UIRenderer config={ConfigData} />
         </View>
     );
-}
+};
 
 const styles = StyleSheet.create({
     container: {
@@ -17,3 +19,5 @@ const styles = StyleSheet.create({
         justifyContent: "center",
     },
 });
+
+export default ScreenLogin;

@@ -9,6 +9,8 @@ import ScreenGetStarted from "./src/Page/ScreenGetStarted/ScreenGetStarted";
 import ScreenLogin from "./src/Page/ScreenLogin/ScreenLogin";
 import ScreenOTP from "./src/Page/ScreenOTP/ScreenOTP";
 import ScreenSuccess from "./src/Page/ScreenSuccess/ScreenSuccess";
+import GenUIScreen from "./src/Page/GenUI/GenUIScreen";
+
 
 LogBox.ignoreAllLogs();
 
@@ -19,12 +21,14 @@ function App() {
     <SafeAreaProvider>
       <SafeAreaView style={{ flex: 1 }}>
         <NavigationContainer>
-          <Stack.Navigator initialRouteName="ScreenGetStarted" screenOptions={{ headerShown: false }}>
+          <Stack.Navigator initialRouteName="GenUIScreen" screenOptions={{ headerShown: false }}>
+            <Stack.Screen name="GenUIScreen" component={GenUIScreen} />
             <Stack.Screen name="ScreenGetStarted" component={ScreenGetStarted} />
             <Stack.Screen name="ScreenLogin" component={ScreenLogin} />
             <Stack.Screen name="ScreenOTP" component={ScreenOTP} />
             <Stack.Screen name="ScreenSuccess" component={ScreenSuccess} />
           </Stack.Navigator>
+
         </NavigationContainer>
       </SafeAreaView>
     </SafeAreaProvider>

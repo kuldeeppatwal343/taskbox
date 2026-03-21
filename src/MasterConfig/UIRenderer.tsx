@@ -154,6 +154,11 @@ export const UIRenderer = ({ config, navigation }: any) => {
             resolvedProps[propKey] = val;
         });
 
+        // Map 'uri' to 'Image' for CustomImage component compatibility
+        if (type === "CustomImage" && resolvedProps.uri && !resolvedProps.Image) {
+            resolvedProps.Image = resolvedProps.uri;
+        }
+
         let content;
         if (type === "InputBox") {
             content = (

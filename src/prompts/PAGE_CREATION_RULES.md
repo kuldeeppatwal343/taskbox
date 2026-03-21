@@ -8,18 +8,18 @@ When creating a new page, follow this structure:
 src/Page/
 └── Screen[PageName]/
     ├── Screen[PageName].tsx  //     import { UIRenderer } from '../../MasterConfig/UIRenderer';
-     import ConfigData from './Confi.json';
+     import ConfigData from './Config.json';
 
      const ScreenMyPage = ({ navigation }: any) => {
          return <UIRenderer config={} navigation={navigation} />;
      };
 
      export default ScreenMyPage;
-    └── Confi.json            // The page configuration
+    └── Config.json            // The page configuration
 ```
 
 ## 🏗️ JSON Configuration Schema
-The root object of `Confi.json` must follow this structure:
+The root object of `Config.json` must follow this structure:
 
 | Property | Type | Description | Default |
 | :--- | :--- | :--- | :--- |
@@ -128,7 +128,7 @@ Use these keys in `spacing` property or raw numbers:
 
 ---
 
-## 📝 Example `Confi.json`
+## 📝 Example `Config.json`
 ```json
 {
   "layout": {
